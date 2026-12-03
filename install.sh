@@ -39,6 +39,10 @@ with tempfile.TemporaryDirectory(prefix='halware-install-') as scratch:
             target=scratch/entry.name;target.parent.mkdir(parents=True,exist_ok=True)
             with tar.extractfile(entry) as src,target.open('wb') as dst:dst.write(src.read())
     root=scratch/PREFIX
+    linked=subprocess.run(['ldd',str(root/'build/ack')],capture_output=True,text=True)
+    if linked.returncode or 'not found' in linked.stdout+linked.stderr:
+        print(linked.stdout+linked.stderr)
+        raise SystemExit('Runtime dependencies do not match this build. Update CachyOS normally, then rerun the installer.')
     subprocess.run(['sh',str(root/'install-preview.sh')],check=True)
 print('Installed. Open HalWare Linux Preview from your application menu.')
 print('No login, key, RPC, auto-updater or automatic driver setup.')
