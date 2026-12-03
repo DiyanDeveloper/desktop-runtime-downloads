@@ -5,7 +5,7 @@ umask 077
 [[ $(id -u) != 0 ]] || { echo 'Run this command as your normal user, without sudo.' >&2; exit 1; }
 command -v pacman >/dev/null || { echo 'This installer targets CachyOS / Arch Linux.' >&2; exit 1; }
 command -v sudo >/dev/null || { echo 'sudo is required to install runtime dependencies.' >&2; exit 1; }
-echo 'HalWare Linux Preview � no login or licence key required'
+echo 'HalWare Linux Preview - no login or licence key required'
 echo 'Approve runtime dependencies when pacman asks.'
 sudo pacman -S --needed gtk4 gtk4-layer-shell libepoxy wayland libglvnd gdk-pixbuf2 zstd openssl gcc-libs python </dev/tty
 python3 - <<'PY'
